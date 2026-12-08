@@ -1,7 +1,7 @@
 theme: jekyll-theme-minimal
-title: ADA Template Website
-description: A template website for ADA
-show_downloads: True
+title: "When Fame Meets Finance"
+description: "Which celebrity partnerships move stock markets, and why? An event study of 403 celebrity endorsement announcements, 2001–2026. ADA 2026 · Group 12"
+show_downloads: False
 navigation:
   - title: Home
     url: /
