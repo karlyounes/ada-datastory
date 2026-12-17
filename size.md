@@ -43,4 +43,4 @@ And the direction? Small companies don't get a clearly better (or worse) reactio
   </figure>
 </details>
 
-> **In short:** small companies do move more around celebrity announcements, but no more than they usually do. The celebrity doesn't seem to be the reason.
+> **In short:** Small companies do move more around celebrity announcements, but no more than they usually do. The celebrity doesn't seem to be the reason.

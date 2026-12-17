@@ -53,4 +53,4 @@ Even the headline cases are less special than they look. Only two of the six big
 
 Curious about a deal we didn't mention? You can [look up all 190 announcements]({{ 'explore' | relative_url }}) and see how each stock moved.
 
-> **In short:** for the stock market, the typical celebrity announcement is just another three days. The average return is zero, big moves are no more common than usual, and trading volume doesn't pick up.
+> **In short:** For the stock market, the typical celebrity announcement is just another three days. The average return is zero, big moves are no more common than usual, and trading volume doesn't pick up.

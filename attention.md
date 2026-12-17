@@ -64,4 +64,4 @@ American Eagle is the exception that makes the headlines. Tommy Hilfiger is what
   </figure>
 </details>
 
-> **In short:** celebrities move attention, not stocks. Announcements reliably send people to Wikipedia, but the stocks that get the most buzz don't trade or move more than the others.
+> **In short:** Celebrities move attention, not stocks. Announcements reliably send people to Wikipedia, but the stocks that get the most buzz don't trade or move more than the others.

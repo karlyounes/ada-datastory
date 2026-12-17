@@ -9,9 +9,9 @@
   var NS = "http://www.w3.org/2000/svg";
   var MINUS = "−";
   var C = {
-    ink: "#1d2330", text: "#353c48", muted: "#6b7180", grid: "#eeebe4", axis: "#cfcabf",
-    surface: "#ffffff", shade: "#f3f1ec", blue: "#2a78d6", orange: "#eb6834",
-    grey: "#8f8b82", barGrey: "#b3afa5",
+    ink: "#1d2330", text: "#353c48", muted: "#6b7180", grid: "#e8ebf0", axis: "#c3c9d3",
+    surface: "#ffffff", shade: "#f1f4f8", blue: "#2a78d6", orange: "#eb6834",
+    grey: "#858c99", barGrey: "#aab1bd",
     opposite: "#2a78d6", same: "#eb6834"   // chapter 4 scatter
   };
 

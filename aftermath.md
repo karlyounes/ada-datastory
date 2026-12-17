@@ -31,4 +31,4 @@ American Eagle shows why this question is tricky. Its stock rose 13% over the th
 
 So what we see after an announcement isn't always a slow reaction to the original news. Sometimes it's a new story. Our screen of official company filings can't see a presidential comment, which is one reason we don't read too much into any single case.
 
-> **In short:** the first move tells you little about the next month. After a celebrity announcement, stocks are about as likely to continue as to reverse.
+> **In short:** The first move tells you little about the next month. After a celebrity announcement, stocks are about as likely to continue as to reverse.
