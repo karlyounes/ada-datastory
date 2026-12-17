@@ -1,4 +1,4 @@
-/* Interactive charts for chapters 1 to 3, drawn as plain SVG (no library).
+/* Interactive charts for chapters 1 to 4, drawn as plain SVG (no library).
    Each chart reads its numbers from a <script type="application/json"> inside
    its .chart element (made from _data/charts.json). If anything fails, the
    static PNG next to it stays in place. Every chart gets a hover/focus tooltip
@@ -11,7 +11,8 @@
   var C = {
     ink: "#1d2330", text: "#353c48", muted: "#6b7180", grid: "#eeebe4", axis: "#cfcabf",
     surface: "#ffffff", shade: "#f3f1ec", blue: "#2a78d6", orange: "#eb6834",
-    grey: "#8f8b82", barGrey: "#b3afa5"
+    grey: "#8f8b82", barGrey: "#b3afa5",
+    opposite: "#2a78d6", same: "#eb6834"   // chapter 4 scatter
   };
 
   // ---------- Small helpers ----------
@@ -583,13 +584,118 @@
       }));
   }
 
+  // ---------- Chapter 4: the first move against the following four weeks ----------
+
+  function persistence(node, points, figure) {
+    var count = function (same) { return points.filter(function (p) { return p.same === same; }).length; };
+    var series = [
+      { key: "opposite", same: false, label: "Went the other way (" + count(false) + ")", color: C.opposite, shape: "dot" },
+      { key: "same", same: true, label: "Kept going (" + count(true) + ")", color: C.same, shape: "dot" }
+    ];
+    var visible = { opposite: true, same: true };
+    var seriesOf = function (p) { return series[p.same ? 1 : 0]; };
+    var ordered = points.slice().sort(function (a, b) { return a.announcement - b.announcement; });
+    legend(node, series, function (key, on) { visible[key] = on; redraw(); });
+    var holder = html("div", "chart-plot", node);
+    var tip = Tooltip(node);
+    var width = 0;
+
+    function redraw() { tip.hide(); if (width) draw(width); }
+
+    function draw(W) {
+      width = W;
+      holder.textContent = "";
+      var H = Math.round(Math.min(520, Math.max(340, W * 0.66)));
+      var m = { l: 46, r: 12, t: 30, b: 50 };
+      var x = scale(-20, 15, m.l, W - m.r);
+      var y = scale(-25, 25, H - m.b, m.t);
+      var shown = ordered.filter(function (p) { return visible[seriesOf(p).key]; });
+      var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, class: "chart-svg", tabindex: 0,
+        role: "img", "aria-label": "Scatter plot of the announcement return against the follow-up return for " +
+        points.length + " announcements. Dots are spread over all four quadrants. " +
+        "Use the left and right arrow keys to read each dot." }, holder);
+
+      yGrid(svg, y, [-20, -10, 0, 10, 20], m.l, W - m.r, function (v) { return (v === 0 ? "0" : signed(v, 0)) + "%"; });
+      [-20, -15, -10, -5, 0, 5, 10, 15].forEach(function (v) {
+        el("line", { x1: x(v), x2: x(v), y1: m.t, y2: H - m.b, stroke: C.grid, "stroke-width": 1 }, svg);
+        if (W < 480 && v % 10 !== 0) return;
+        label(svg, x(v), H - m.b + 18, (v === 0 ? "0" : signed(v, 0)) + "%",
+          { class: "chart-tick", "text-anchor": v === 15 ? "end" : "middle" });
+      });
+      el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: C.muted, "stroke-width": 1 }, svg);
+      el("line", { x1: x(0), x2: x(0), y1: m.t, y2: H - m.b, stroke: C.muted, "stroke-width": 1 }, svg);
+      label(svg, 0, m.t - 12, "Abnormal return over the next four weeks", { class: "chart-axis-title" });
+      label(svg, (m.l + W - m.r) / 2, H - 8, "Abnormal return over the three days around the news",
+        { class: "chart-axis-title", "text-anchor": "middle" });
+
+      shown.forEach(function (p) {
+        el("circle", { cx: x(p.announcement), cy: y(p.followup), r: 5.5, fill: seriesOf(p).color,
+          stroke: C.surface, "stroke-width": 1.5 }, svg);
+      });
+      var ring = el("circle", { r: 8, stroke: C.ink, "stroke-width": 2, visibility: "hidden" }, svg);
+      var current = -1;
+
+      function show(i, clientX, clientY) {
+        var p = shown[i], color = seriesOf(p).color;
+        current = i;
+        ring.setAttribute("cx", x(p.announcement));
+        ring.setAttribute("cy", y(p.followup));
+        ring.setAttribute("fill", color);
+        ring.setAttribute("visibility", "visible");
+        if (clientX === undefined) {
+          var box = svg.getBoundingClientRect();
+          clientX = box.left + x(p.announcement);
+          clientY = box.top + y(p.followup);
+        }
+        tip.show(clientX, clientY, p.name, p.ticker + " · " + (p.same ? "kept going" : "went the other way"), [
+          { color: color, value: signed(p.announcement, 1, "%"), label: "around the announcement" },
+          { color: color, value: signed(p.followup, 1, "%"), label: "over the next four weeks" }
+        ]);
+      }
+
+      function hide() { current = -1; ring.setAttribute("visibility", "hidden"); tip.hide(); }
+
+      // The closest dot within reach of the pointer, so nobody has to aim precisely.
+      function point(e) {
+        var box = svg.getBoundingClientRect(), best = -1, reach = 24;
+        shown.forEach(function (p, i) {
+          var d = Math.hypot(e.clientX - box.left - x(p.announcement), e.clientY - box.top - y(p.followup));
+          if (d < reach) { reach = d; best = i; }
+        });
+        if (best < 0) hide(); else show(best);
+      }
+
+      var overlay = el("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent" }, svg);
+      overlay.addEventListener("pointermove", point);
+      overlay.addEventListener("pointerdown", point);
+      overlay.addEventListener("pointerleave", hide);
+      svg.addEventListener("blur", hide);
+      svg.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { hide(); return; }
+        if (!shown.length || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+        e.preventDefault();
+        if (e.key === "ArrowRight") show(Math.min(shown.length - 1, current + 1));
+        else show(current < 0 ? shown.length - 1 : Math.max(0, current - 1));
+      });
+    }
+
+    responsive(holder, draw);
+
+    tableView(figure, "Show the numbers",
+      ["Partnership", "Ticker", "Around the announcement", "Next four weeks"],
+      ordered.map(function (p) {
+        return [p.name, p.ticker, signed(p.announcement, 1, "%"), signed(p.followup, 1, "%")];
+      }));
+  }
+
   // ---------- Start ----------
 
   var RENDERERS = {
     "attention-days": attentionDays,
     "size-groups": sizeGroups,
     "size-slopes": sizeSlopes,
-    "biggest-movers": biggestMovers
+    "biggest-movers": biggestMovers,
+    "persistence": persistence
   };
 
   Array.prototype.forEach.call(document.querySelectorAll(".chart[data-chart]"), function (node) {

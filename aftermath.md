@@ -15,13 +15,10 @@ For each announcement, we compare two things: the abnormal return over the three
 
 We need both periods to be free of other major company news, which leaves 81 announcements. When the same company had two announcements close together, their months overlap and would count the same days twice, so we drop those. That leaves **64**.
 
-<p class="hint">Hover over a dot to see the partnership and both returns.</p>
-
 <figure>
-  <object type="image/svg+xml" data="{{ '/assets/img/story/persistence_interactive.svg' | relative_url }}" aria-label="Scatter plot of the announcement return against the follow-up return for 64 announcements">
-    <img src="{{ '/assets/img/story/persistence.png' | relative_url }}" alt="Scatter plot of the announcement return against the follow-up return for 64 announcements. Dots are spread over all four quadrants.">
-  </object>
-  <figcaption><strong>No pattern after the first move.</strong> Horizontal: abnormal return over the three days around the announcement. Vertical: abnormal return over the next four weeks. Teal dots went the other way in the following weeks, brown dots kept going in the same direction.</figcaption>
+  {% include chart.html id="persistence" hint="Hover over a dot to see the partnership and both returns. Click the legend to hide a group." %}
+  <img class="chart-fallback" src="{{ '/assets/img/story/persistence.png' | relative_url }}" alt="Scatter plot of the announcement return against the follow-up return for 64 announcements. Dots are spread over all four quadrants.">
+  <figcaption><strong>No pattern after the first move.</strong> Horizontal: abnormal return over the three days around the announcement. Vertical: abnormal return over the next four weeks. The two colors separate stocks that went the other way in the following weeks from those that kept going in the same direction.</figcaption>
 </figure>
 
 If initial moves tended to keep going, most dots would sit in the bottom-left and top-right corners. If they tended to reverse, they would gather in the other two. Instead, they are spread all over.

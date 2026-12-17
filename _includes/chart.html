@@ -3,7 +3,10 @@
   (made by _scripts/build_charts.rb). Put it inside a <figure>, next to the
   static image with class="chart-fallback": the image is hidden once the
   chart is drawn, and stays if JavaScript is off.
-  Parameters: id (attention-days, size-groups, size-slopes, biggest-movers), hint.
+  Parameters: id (attention-days, size-groups, size-slopes, biggest-movers,
+  persistence), hint. The persistence data is in its own file, _data/persistence.json
+  (made by _scripts/build_persistence.rb).
 {% endcomment %}
 {% assign key = include.id | replace: "-", "_" %}
-<div class="chart" data-chart="{{ include.id }}"{% if include.hint %} data-hint="{{ include.hint | escape }}"{% endif %} hidden><script type="application/json">{{ site.data.charts[key] | jsonify }}</script></div>
+{% assign chart_data = site.data.charts[key] | default: site.data[key] %}
+<div class="chart" data-chart="{{ include.id }}"{% if include.hint %} data-hint="{{ include.hint | escape }}"{% endif %} hidden><script type="application/json">{{ chart_data | jsonify }}</script></div>

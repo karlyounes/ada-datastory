@@ -1,0 +1,450 @@
+[
+  {
+    "name": "M·A·C × Lorde",
+    "ticker": "EL",
+    "announcement": 2.05,
+    "followup": -2.83,
+    "same": false
+  },
+  {
+    "name": "Nike × Bella Hadid",
+    "ticker": "NKE",
+    "announcement": -0.68,
+    "followup": 3.44,
+    "same": false
+  },
+  {
+    "name": "Tommy Hilfiger × Zendaya",
+    "ticker": "PVH",
+    "announcement": 0.0,
+    "followup": -2.11,
+    "same": false
+  },
+  {
+    "name": "OREO × Lady Gaga",
+    "ticker": "MDLZ",
+    "announcement": 0.98,
+    "followup": -1.44,
+    "same": false
+  },
+  {
+    "name": "smartwater × Zendaya",
+    "ticker": "KO",
+    "announcement": 2.01,
+    "followup": -4.47,
+    "same": false
+  },
+  {
+    "name": "Jack in the Box × Ice Cube",
+    "ticker": "JACK",
+    "announcement": 3.02,
+    "followup": -2.09,
+    "same": false
+  },
+  {
+    "name": "Las Vegas Sands × Collin Morikawa",
+    "ticker": "LVS",
+    "announcement": 0.07,
+    "followup": -6.21,
+    "same": false
+  },
+  {
+    "name": "lululemon × Lewis Hamilton",
+    "ticker": "LULU",
+    "announcement": 2.88,
+    "followup": -8.99,
+    "same": false
+  },
+  {
+    "name": "Under Armour × Nika Muhl",
+    "ticker": "UAA",
+    "announcement": 4.81,
+    "followup": -4.81,
+    "same": false
+  },
+  {
+    "name": "Tommy Hilfiger × Sergio Pérez",
+    "ticker": "PVH",
+    "announcement": 2.13,
+    "followup": -14.58,
+    "same": false
+  },
+  {
+    "name": "Crocs × Pete Davidson",
+    "ticker": "CROX",
+    "announcement": -1.01,
+    "followup": 20.69,
+    "same": false
+  },
+  {
+    "name": "JW Marriott × Aishwarya Rai Bachchan",
+    "ticker": "MAR",
+    "announcement": 1.64,
+    "followup": -6.7,
+    "same": false
+  },
+  {
+    "name": "Estée Lauder × Kendall Jenner",
+    "ticker": "EL",
+    "announcement": -1.27,
+    "followup": 4.67,
+    "same": false
+  },
+  {
+    "name": "Herbalife × Cristiano Ronaldo",
+    "ticker": "HLF",
+    "announcement": -6.12,
+    "followup": 14.33,
+    "same": false
+  },
+  {
+    "name": "7UP × DJ Tiesto",
+    "ticker": "KDP",
+    "announcement": -0.09,
+    "followup": 5.63,
+    "same": false
+  },
+  {
+    "name": "Pepsi × Beyoncé",
+    "ticker": "PEP",
+    "announcement": 0.05,
+    "followup": -2.11,
+    "same": false
+  },
+  {
+    "name": "Skechers × Kim Kardashian",
+    "ticker": "SKX",
+    "announcement": 8.94,
+    "followup": -14.55,
+    "same": false
+  },
+  {
+    "name": "Steve Madden × Cardi B",
+    "ticker": "SHOO",
+    "announcement": -1.63,
+    "followup": 6.07,
+    "same": false
+  },
+  {
+    "name": "Crocs × XIN LIU",
+    "ticker": "CROX",
+    "announcement": 0.76,
+    "followup": -7.8,
+    "same": false
+  },
+  {
+    "name": "World of Hyatt × Jessica Pegula|Madison Keys|Jennifer Brady|Desirae Krawczyk",
+    "ticker": "H",
+    "announcement": -0.94,
+    "followup": 5.85,
+    "same": false
+  },
+  {
+    "name": "Hershey × Shaquille O’Neal",
+    "ticker": "HSY",
+    "announcement": -0.88,
+    "followup": 1.51,
+    "same": false
+  },
+  {
+    "name": "Lifeway × Colston Loveland|D'Andre Swift",
+    "ticker": "LWAY",
+    "announcement": -0.91,
+    "followup": 2.6,
+    "same": false
+  },
+  {
+    "name": "Urban Outfitters × Tinashe",
+    "ticker": "URBN",
+    "announcement": -3.63,
+    "followup": 9.19,
+    "same": false
+  },
+  {
+    "name": "Vera Bradley × Lana Condor",
+    "ticker": "VRA",
+    "announcement": -2.86,
+    "followup": 12.21,
+    "same": false
+  },
+  {
+    "name": "Domino's × Eva Longoria|Sarah Hyland|Richard Sherman|Clark Gregg",
+    "ticker": "DPZ",
+    "announcement": -2.07,
+    "followup": 3.19,
+    "same": false
+  },
+  {
+    "name": "Goop × Gwyneth Paltrow",
+    "ticker": "MAR",
+    "announcement": 1.04,
+    "followup": -8.25,
+    "same": false
+  },
+  {
+    "name": "The Athletic × Kylie Kelce|Sam Richardson|Anthony Ramos",
+    "ticker": "NYT",
+    "announcement": 0.95,
+    "followup": -1.93,
+    "same": false
+  },
+  {
+    "name": "Diet Coke × Jamie Dornan",
+    "ticker": "KO",
+    "announcement": 0.3,
+    "followup": -4.47,
+    "same": false
+  },
+  {
+    "name": "Goodyear × Bill Elliott",
+    "ticker": "GT",
+    "announcement": 0.49,
+    "followup": -7.61,
+    "same": false
+  },
+  {
+    "name": "Apple × Oprah Winfrey",
+    "ticker": "AAPL",
+    "announcement": -0.93,
+    "followup": 0.19,
+    "same": false
+  },
+  {
+    "name": "Marriott Bonvoy × Shu Qi",
+    "ticker": "MAR",
+    "announcement": -0.88,
+    "followup": 5.65,
+    "same": false
+  },
+  {
+    "name": "Domino's Pizza × Stefon Diggs",
+    "ticker": "DPZ",
+    "announcement": -2.74,
+    "followup": 1.49,
+    "same": false
+  },
+  {
+    "name": "Priceline × Kaley Cuoco",
+    "ticker": "BKNG",
+    "announcement": -0.26,
+    "followup": 1.77,
+    "same": false
+  },
+  {
+    "name": "Hands High × Jimmy Fallon",
+    "ticker": "GIII",
+    "announcement": 2.59,
+    "followup": -14.14,
+    "same": false
+  },
+  {
+    "name": "Wyndham × Alison Victoria",
+    "ticker": "WH",
+    "announcement": -2.44,
+    "followup": 2.28,
+    "same": false
+  },
+  {
+    "name": "Tesla Korea × Kim Ye-ji",
+    "ticker": "TSLA",
+    "announcement": -1.84,
+    "followup": 23.7,
+    "same": false
+  },
+  {
+    "name": "Gillette × Tiger Woods / Roger Federer / Thierry Henry",
+    "ticker": "PG",
+    "announcement": -1.43,
+    "followup": -0.91,
+    "same": true
+  },
+  {
+    "name": "Google Assistant × John Legend",
+    "ticker": "GOOGL",
+    "announcement": 1.79,
+    "followup": 1.2,
+    "same": true
+  },
+  {
+    "name": "Amazon Alexa × Samuel L. Jackson",
+    "ticker": "AMZN",
+    "announcement": -2.11,
+    "followup": -0.71,
+    "same": true
+  },
+  {
+    "name": "Crocs × Yang Mi",
+    "ticker": "CROX",
+    "announcement": -5.63,
+    "followup": -20.14,
+    "same": true
+  },
+  {
+    "name": "Peloton × Beyoncé",
+    "ticker": "PTON",
+    "announcement": -17.84,
+    "followup": -16.42,
+    "same": true
+  },
+  {
+    "name": "Under Armour × Fermin Lopez",
+    "ticker": "UAA",
+    "announcement": -7.21,
+    "followup": -8.0,
+    "same": true
+  },
+  {
+    "name": "American Eagle Outfitters × Sydney Sweeney",
+    "ticker": "AEO",
+    "announcement": 13.0,
+    "followup": 19.18,
+    "same": true
+  },
+  {
+    "name": "Under Armour × Parker McCollum",
+    "ticker": "UAA",
+    "announcement": 3.69,
+    "followup": 4.19,
+    "same": true
+  },
+  {
+    "name": "Tommy Hilfiger × Camila Cabello",
+    "ticker": "PVH",
+    "announcement": 2.46,
+    "followup": 7.03,
+    "same": true
+  },
+  {
+    "name": "Nike × Rory McIlroy",
+    "ticker": "NKE",
+    "announcement": 2.35,
+    "followup": 2.38,
+    "same": true
+  },
+  {
+    "name": "Wilhelmina × Nicki Minaj",
+    "ticker": "WHLM",
+    "announcement": -1.61,
+    "followup": -11.58,
+    "same": true
+  },
+  {
+    "name": "Crocs × Justin Bieber|SZA|Luke Combs",
+    "ticker": "CROX",
+    "announcement": -10.53,
+    "followup": -12.53,
+    "same": true
+  },
+  {
+    "name": "Domino's × Simon Cowell",
+    "ticker": "DPZ",
+    "announcement": -4.87,
+    "followup": -5.04,
+    "same": true
+  },
+  {
+    "name": "Donna Karan New York × Kate Moss",
+    "ticker": "GIII",
+    "announcement": -2.43,
+    "followup": -10.0,
+    "same": true
+  },
+  {
+    "name": "Chef’s Counter × Antonia Lofaso",
+    "ticker": "ACI",
+    "announcement": -2.55,
+    "followup": -5.94,
+    "same": true
+  },
+  {
+    "name": "Hershey's SOFIT × Disha Patani|John Abraham",
+    "ticker": "HSY",
+    "announcement": -0.23,
+    "followup": -11.27,
+    "same": true
+  },
+  {
+    "name": "Krispy Kreme × Dolly Parton",
+    "ticker": "DNUT",
+    "announcement": -10.87,
+    "followup": -1.15,
+    "same": true
+  },
+  {
+    "name": "DKNY × Hailey Bieber",
+    "ticker": "GIII",
+    "announcement": -1.77,
+    "followup": -1.62,
+    "same": true
+  },
+  {
+    "name": "Jack in the Box × Snoop Dogg",
+    "ticker": "JACK",
+    "announcement": 0.32,
+    "followup": 3.16,
+    "same": true
+  },
+  {
+    "name": "Wingstop × Maura Higgins",
+    "ticker": "WING",
+    "announcement": 11.18,
+    "followup": 13.52,
+    "same": true
+  },
+  {
+    "name": "Stitch Fix × Katie Sturino",
+    "ticker": "SFIX",
+    "announcement": -1.44,
+    "followup": -15.48,
+    "same": true
+  },
+  {
+    "name": "Crocs × Post Malone|Lil Nas X|Simone Rocha|Diplo|Justin Bieber",
+    "ticker": "CROX",
+    "announcement": -1.43,
+    "followup": -23.05,
+    "same": true
+  },
+  {
+    "name": "Hershey's × Shaquille O'Neal",
+    "ticker": "HSY",
+    "announcement": -0.07,
+    "followup": -6.69,
+    "same": true
+  },
+  {
+    "name": "MGM Resorts × Graham DeLaet",
+    "ticker": "MGM",
+    "announcement": -0.05,
+    "followup": -0.77,
+    "same": true
+  },
+  {
+    "name": "Best Buy × Marques Brownlee",
+    "ticker": "BBY",
+    "announcement": 2.57,
+    "followup": 5.09,
+    "same": true
+  },
+  {
+    "name": "Stitch Fix × Keegan-Michael Key",
+    "ticker": "SFIX",
+    "announcement": 2.36,
+    "followup": 12.79,
+    "same": true
+  },
+  {
+    "name": "Garrett Motion × Feras Qartoumy",
+    "ticker": "GTX",
+    "announcement": -0.75,
+    "followup": -3.47,
+    "same": true
+  },
+  {
+    "name": "Domino's × Son Heung-min",
+    "ticker": "DPZ",
+    "announcement": -0.59,
+    "followup": -5.11,
+    "same": true
+  }
+]
