@@ -1,4 +1,5 @@
-/* Site-wide behaviour: the chapter menu on small screens and the reading progress line. */
+/* Site-wide behaviour: the chapter menu on small screens, the reading progress line,
+   and the full-screen view of charts in fold-out boxes. */
 (function () {
   "use strict";
 
@@ -36,5 +37,39 @@
     }, { passive: true });
     window.addEventListener("resize", update);
     update();
+  }
+
+  // Charts inside fold-out boxes: click to see them full screen. Escape, the close
+  // button, or a click anywhere closes the view again.
+  var images = document.querySelectorAll("article > details > figure > img");
+  if (images.length && window.HTMLDialogElement) {
+    var zoom = document.createElement("dialog");
+    zoom.className = "zoom";
+    zoom.setAttribute("aria-label", "Enlarged chart");
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "zoom-close";
+    close.textContent = "Close ×";
+    var large = document.createElement("img");
+    zoom.appendChild(close);
+    zoom.appendChild(large);
+    document.body.appendChild(zoom);
+    zoom.addEventListener("click", function () { zoom.close(); });
+
+    Array.prototype.forEach.call(images, function (img) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "zoom-button";
+      img.parentNode.insertBefore(button, img);
+      button.appendChild(img);
+      var hint = document.createElement("span");
+      hint.textContent = "Click to enlarge";
+      button.appendChild(hint);
+      button.addEventListener("click", function () {
+        large.src = img.src;
+        large.alt = img.alt;
+        zoom.showModal();
+      });
+    });
   }
 })();
