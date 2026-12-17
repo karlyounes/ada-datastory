@@ -1,9 +1,32 @@
 theme: jekyll-theme-minimal
 title: "When Fame Meets Finance"
-description: "Which celebrity partnerships move stock markets, and why? An event study of 403 celebrity endorsement announcements, 2001–2026. ADA 2026 · Group 12"
-show_downloads: False
+description: "Which celebrity partnerships move stock markets, and why? We followed 403 announcements from 2001 to 2026 to find out."
+show_downloads: false
+
+# Shown in the sidebar and footer. Not part of the theme.
+course: "ADA 2026 · EPFL · Group 12"
+project_repo: "https://github.com/epfl-ada/ada2026-ada-2026-project-group-12"
+
+# The sidebar menu, in reading order. The layout also uses this order for the
+# "previous / next" links at the bottom of each page. `number` is optional.
 navigation:
-  - title: Home
+  - title: The story
     url: /
-  - title: Example
-    url: example
+  - title: Does the market notice?
+    url: reaction
+    number: 1
+  - title: Do small companies swing harder?
+    url: size
+    number: 2
+  - title: Everyone's looking. Is anyone trading?
+    url: attention
+    number: 3
+  - title: What happens after the headlines?
+    url: aftermath
+    number: 4
+  - title: What we learned
+    url: conclusion
+  - title: Look up a partnership
+    url: explore
+  - title: How we did it
+    url: about

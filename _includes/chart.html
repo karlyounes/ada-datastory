@@ -1,0 +1,9 @@
+{% comment %}
+  An interactive chart, drawn by assets/js/charts.js from _data/charts.json
+  (made by _scripts/build_charts.rb). Put it inside a <figure>, next to the
+  static image with class="chart-fallback": the image is hidden once the
+  chart is drawn, and stays if JavaScript is off.
+  Parameters: id (attention-days, size-groups, size-slopes, biggest-movers), hint.
+{% endcomment %}
+{% assign key = include.id | replace: "-", "_" %}
+<div class="chart" data-chart="{{ include.id }}"{% if include.hint %} data-hint="{{ include.hint | escape }}"{% endif %} hidden><script type="application/json">{{ site.data.charts[key] | jsonify }}</script></div>

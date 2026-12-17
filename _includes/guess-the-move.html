@@ -1,0 +1,47 @@
+{% comment %}
+  "Guess the move": five random announcements from _data/partnerships.json,
+  the reader guesses whether the stock beat or trailed the market.
+  Needs JavaScript (assets/js/guess.js); without it the box stays hidden.
+  Each row: [date, celebrity, brand, company, ticker, type, move in %, move label, rank].
+{% endcomment %}
+<section class="guess" id="guess" aria-labelledby="guess-title" hidden>
+  <p class="guess-kicker">Your turn</p>
+  <h2 class="guess-title" id="guess-title">Can you guess the move?</h2>
+  <p class="guess-intro">We pick five real announcements from our study. For each one, guess whether the company's stock did better or worse than the market over the three days around the news.</p>
+
+  <div class="guess-progress" aria-hidden="true"></div>
+
+  <div class="guess-card">
+    <p class="guess-round"></p>
+    <p class="guess-deal">
+      <span class="guess-celebrity"></span>
+      <span class="guess-times">×</span>
+      <span class="guess-brand"></span>
+    </p>
+    <p class="guess-meta"></p>
+
+    <div class="guess-buttons">
+      <button type="button" class="guess-button" data-guess="up">↑ Better than the market</button>
+      <button type="button" class="guess-button" data-guess="down">↓ Worse than the market</button>
+    </div>
+
+    <div class="guess-result" aria-live="polite"></div>
+    <button type="button" class="guess-next" hidden>Next announcement →</button>
+  </div>
+
+  <div class="guess-end" hidden>
+    <p class="guess-score"></p>
+    <p class="guess-verdict"></p>
+    <p class="guess-total"></p>
+    <p class="guess-actions">
+      <button type="button" class="guess-again">Play again</button>
+      <a href="{{ 'explore' | relative_url }}">Look up all 190 announcements</a>
+    </p>
+  </div>
+</section>
+
+<script type="application/json" id="guess-data">
+[{% for r in site.data.partnerships %}[{{ r.date_label | jsonify }},{{ r.celebrity | jsonify }},{{ r.brand | jsonify }},{{ r.company | jsonify }},{{ r.ticker | jsonify }},{{ r.type | jsonify }},{{ r.move }},{{ r.move_label | jsonify }},{{ r.rank_label | jsonify }}]{% unless forloop.last %},
+{% endunless %}{% endfor %}]
+</script>
+<script src="{{ '/assets/js/guess.js' | relative_url }}" defer></script>

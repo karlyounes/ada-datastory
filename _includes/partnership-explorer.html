@@ -1,0 +1,71 @@
+{% comment %}
+  Searchable, sortable table of every announcement in the clean sample.
+  Data: _data/partnerships.json (made by _scripts/build_partnerships.rb).
+  The table is complete without JavaScript; assets/js/explore.js adds the
+  search box, the filters and the sorting.
+{% endcomment %}
+{% assign rows = site.data.partnerships %}
+<div class="explorer" id="explorer">
+  <div class="explorer-controls" hidden>
+    <label class="visually-hidden" for="explorer-search">Search the announcements</label>
+    <div class="explorer-search-wrap">
+      <input type="search" id="explorer-search" class="explorer-search"
+             placeholder="Search a celebrity, brand or ticker…" autocomplete="off" spellcheck="false">
+      <kbd class="explorer-key" title="Press / to search">/</kbd>
+    </div>
+    <div class="explorer-filters" role="group" aria-label="Show only">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="up" aria-pressed="false">Stock rose</button>
+      <button type="button" data-filter="down" aria-pressed="false">Stock fell</button>
+      <button type="button" data-filter="unusual" aria-pressed="false">Unusual for the stock</button>
+      <button type="button" data-filter="buzz" aria-pressed="false">Wikipedia views doubled</button>
+    </div>
+  </div>
+
+  <p class="explorer-count" aria-live="polite">{{ rows.size }} announcements</p>
+
+  <div class="explorer-scroll">
+    <table class="explorer-table">
+      <thead>
+        <tr>
+          <th scope="col" data-sort="date" data-type="text" aria-sort="descending">Date</th>
+          <th scope="col" data-sort="celebrity" data-type="text">Celebrity</th>
+          <th scope="col" data-sort="brand" data-type="text">Brand</th>
+          <th scope="col" class="num" data-sort="move" data-type="number">3-day move</th>
+          <th scope="col" data-sort="rank" data-type="number">How unusual</th>
+          <th scope="col" class="num" data-sort="buzz" data-type="number">Wikipedia views</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr data-date="{{ r.date }}" data-celebrity="{{ r.celebrity | escape }}" data-brand="{{ r.brand | escape }}"
+            data-move="{{ r.move }}" data-rank="{{ r.rank }}" data-buzz="{{ r.buzz }}" data-search="{{ r.search | escape }}">
+          <td><time datetime="{{ r.date }}">{{ r.date_label }}</time></td>
+          <td>
+            <span class="cell-main">{{ r.celebrity | escape }}</span>
+            {% if r.type %}<span class="cell-sub">{{ r.type }}</span>{% endif %}
+          </td>
+          <td>
+            <span class="cell-main">{{ r.brand | escape }}
+              <a class="source-link" href="{{ r.source | escape }}" target="_blank" rel="noopener"
+                 title="Read the announcement" aria-label="Read the announcement: {{ r.celebrity | escape }} and {{ r.brand | escape }}">↗</a></span>
+            <span class="cell-sub">{{ r.company | escape }}&nbsp;·&nbsp;{{ r.ticker }}</span>
+          </td>
+          <td class="num"><span class="move {% if r.move > 0 %}is-up{% elsif r.move < 0 %}is-down{% endif %}">{{ r.move_label }}</span></td>
+          <td>
+            <span class="rank{% if r.rank >= 90 %} is-unusual{% endif %}">
+              <span class="rank-bar" aria-hidden="true"><span style="width: {{ r.rank }}%"></span></span>
+              <span class="rank-number">{{ r.rank_label }}</span>
+            </span>
+          </td>
+          <td class="num">{% if r.buzz_label %}<span class="buzz">{{ r.buzz_label }}</span>{% else %}<span class="no-data" title="No Wikipedia data for this announcement">–</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="explorer-empty" hidden>No announcement matches. Try another name, or clear the filters.</p>
+</div>
+
+<script src="{{ '/assets/js/explore.js' | relative_url }}" defer></script>

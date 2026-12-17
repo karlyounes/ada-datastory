@@ -1,0 +1,13 @@
+{% comment %}
+  The ticker strip at the top of every page: real 3-day moves from the study
+  (_data/partnerships.json), every 7th announcement so it spans 2006 to 2026.
+  The scrolling copy is decorative (aria-hidden); the link at the end is not.
+{% endcomment %}
+{% capture ticks %}{% for r in site.data.partnerships %}{% assign pick = forloop.index0 | modulo: 7 %}{% if pick == 0 %}<span class="tick"><b>{{ r.ticker }}</b><span class="tick-move {% if r.move > 0 %}is-up{% elsif r.move < 0 %}is-down{% endif %}">{% if r.move > 0 %}▲{% elsif r.move < 0 %}▼{% else %}■{% endif %}&#8202;{{ r.move_label | remove: "+" | remove: "−" }}</span><span class="tick-name">{{ r.celebrity | split: ", " | first | escape }}</span></span>{% endif %}{% endfor %}{% endcapture %}
+<div class="ticker">
+  <p class="ticker-label"><span>Celebrity deals</span> 3-day move</p>
+  <div class="ticker-window" aria-hidden="true">
+    <div class="ticker-run">{{ ticks }}{{ ticks }}</div>
+  </div>
+  <a class="ticker-link" href="{{ 'explore' | relative_url }}">All 190 <span aria-hidden="true">→</span></a>
+</div>
