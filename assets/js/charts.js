@@ -1,8 +1,9 @@
 /* Interactive charts for chapters 1 to 4, drawn as plain SVG (no library).
    Each chart reads its numbers from a <script type="application/json"> inside
    its .chart element (made from _data/charts.json). If anything fails, the
-   static PNG next to it stays in place. Every chart gets a hover/focus tooltip
-   and a "Show the numbers" table under its figure. */
+   static PNG next to it stays in place. Hover details exist only where they
+   add something: a fixed strip under the plots of chapter 2, a tooltip on the
+   dots of chapter 4. Every chart gets a "Show the numbers" table under its figure. */
 (function () {
   "use strict";
 
@@ -113,10 +114,50 @@
     };
   }
 
-  // Center of an element on screen, to place the tooltip on keyboard focus.
-  function centerOf(node) {
-    var r = node.getBoundingClientRect();
-    return [r.left + r.width / 2, r.top + r.height / 2];
+  // ---------- Readout: a fixed strip under the plot, so nothing gets covered ----------
+
+  // It shows the chart's hint until something is hovered. reserve() keeps room for
+  // the tallest entry, so the page never jumps while the pointer moves.
+  function Readout(container) {
+    var hint = container.querySelector(".chart-hint");
+    var rest = hint ? hint.textContent : "";
+    if (hint) hint.remove();
+    var box = html("div", "chart-readout", container);
+    box.setAttribute("role", "status");
+
+    function fill(target, entry) {
+      target.textContent = "";
+      html("div", "tip-title", target, entry.title);
+      html("div", "tip-sub", target, entry.sub);
+      (entry.rows || []).forEach(function (r) {
+        var row = html("div", "tip-row", target);
+        html("span", "tip-key", row).style.borderTopColor = r.color;
+        var body = html("span", "tip-body", row);
+        html("strong", "tip-value", body, r.value);
+        html("span", "tip-label", body, " " + r.label);
+      });
+    }
+
+    function hide() {
+      box.textContent = "";
+      html("div", "tip-sub", box, rest);
+    }
+
+    hide();
+    return {
+      show: function (entry) { fill(box, entry); },
+      hide: hide,
+      reserve: function (entries) {
+        var probe = html("div", "chart-readout is-probe", container);
+        var tallest = 92;   // a shared minimum, so the two strips of chapter 2 line up
+        entries.forEach(function (entry) {
+          fill(probe, entry);
+          tallest = Math.max(tallest, probe.offsetHeight);
+        });
+        probe.remove();
+        box.style.minHeight = tallest + "px";
+      }
+    };
   }
 
   // ---------- Legend (buttons when the series can be switched on and off) ----------
@@ -185,14 +226,8 @@
     }), function (key, on) { visible[key] = on; redraw(); });
 
     var holder = html("div", "chart-plot", node);
-    var tip = Tooltip(node);
     var days = series[0].points.map(function (p) { return p.day; });
     var width = 0;
-
-    function dayName(d) {
-      var name = d === 0 ? "Day 0, the announcement" : "Day " + signed(d, 0);
-      return Math.abs(d) <= 1 ? name + " (announcement window)" : name;
-    }
 
     function redraw() { if (width) draw(width); }
 
@@ -203,9 +238,8 @@
       var m = { l: 40, r: 14, t: 30, b: 48 };
       var x = scale(-10, 10, m.l, W - m.r);
       var y = scale(35, 75, H - m.b, m.t);
-      var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, class: "chart-svg", tabindex: 0,
-        role: "img", "aria-label": "Line chart of four series from 10 trading days before to 10 after the announcement. " +
-        "Use the left and right arrow keys to read each day." }, holder);
+      var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, class: "chart-svg",
+        role: "img", "aria-label": "Line chart of four series from 10 trading days before to 10 after the announcement." }, holder);
 
       // Announcement window and its label.
       el("rect", { x: x(-1), y: m.t, width: x(1) - x(-1), height: H - m.b - m.t, fill: C.shade }, svg);
@@ -240,60 +274,6 @@
           fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round",
           "stroke-dasharray": s.dashed ? "6 4" : null }, svg);
       });
-
-      // Hover layer: a crosshair that snaps to the nearest day.
-      var cross = el("line", { y1: m.t, y2: H - m.b, stroke: C.ink, "stroke-width": 1, visibility: "hidden" }, svg);
-      var dots = el("g", {}, svg);
-      var current = null;
-
-      function show(day, clientX, clientY) {
-        current = day;
-        cross.setAttribute("x1", x(day));
-        cross.setAttribute("x2", x(day));
-        cross.setAttribute("visibility", "visible");
-        dots.textContent = "";
-        var rows = shown.map(function (s) {
-          var p = s.points[days.indexOf(day)];
-          el("circle", { cx: x(day), cy: y(p.mean), r: 4.5, fill: s.color, stroke: C.surface, "stroke-width": 2 }, dots);
-          return { color: s.color, dashed: s.dashed, value: p.mean.toFixed(1), label: s.label,
-                   note: "95% interval " + p.low.toFixed(1) + " to " + p.high.toFixed(1) };
-        });
-        if (!rows.length) rows = [{ value: "", label: "Every line is switched off." }];
-        if (clientX === undefined) {
-          var box = svg.getBoundingClientRect();
-          clientX = box.left + x(day);
-          clientY = box.top + y(50);
-        }
-        tip.show(clientX, clientY, dayName(day), "50 = a normal day for that series", rows);
-      }
-
-      function hide() {
-        current = null;
-        cross.setAttribute("visibility", "hidden");
-        dots.textContent = "";
-        tip.hide();
-      }
-
-      function nearest(clientX) {
-        var px = clientX - svg.getBoundingClientRect().left;
-        return Math.max(-10, Math.min(10, Math.round(x.invert(px))));
-      }
-
-      var overlay = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
-      overlay.addEventListener("pointermove", function (e) { show(nearest(e.clientX), e.clientX, e.clientY); });
-      overlay.addEventListener("pointerdown", function (e) { show(nearest(e.clientX), e.clientX, e.clientY); });
-      overlay.addEventListener("pointerleave", hide);
-      svg.addEventListener("focus", function () { show(current === null ? 0 : current); });
-      svg.addEventListener("blur", hide);
-      svg.addEventListener("keydown", function (e) {
-        var d = current === null ? 0 : current;
-        if (e.key === "ArrowRight") d = Math.min(10, d + 1);
-        else if (e.key === "ArrowLeft") d = Math.max(-10, d - 1);
-        else if (e.key === "Escape") { hide(); return; }
-        else return;
-        e.preventDefault();
-        show(d);
-      });
     }
 
     responsive(holder, draw);
@@ -320,10 +300,22 @@
     var visible = { announcement: true, ordinary: true };
     legend(node, series, function (key, on) { visible[key] = on; redraw(); });
     var holder = html("div", "chart-plot", node);
-    var tip = Tooltip(node);
+    var readout = Readout(node);
     var width = 0;
 
     function redraw() { if (width) draw(width); }
+
+    function entry(g, i) {
+      return {
+        title: GROUP_NAMES[i] + " companies, around $" + g.median_bn + "bn",
+        sub: g.n + " announcements, " + g.companies + " companies",
+        rows: series.filter(function (s) { return visible[s.key]; }).map(function (s) {
+          var v = g[s.key];
+          return { color: s.color, value: v.mean.toFixed(1) + "%",
+                   label: s.label.toLowerCase() + " (" + range(v.low, v.high, 1, "%") + ")" };
+        })
+      };
+    }
 
     function draw(W) {
       width = W;
@@ -366,25 +358,19 @@
       groups.forEach(function (g, i) {
         var hit = el("rect", { x: m.l + i * band, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent",
           tabindex: 0, class: "chart-hit", "aria-label": GROUP_NAMES[i] + " companies, median $" + g.median_bn + "bn" }, svg);
-        function show(clientX, clientY) {
+        function show() {
           highlight.setAttribute("x", m.l + i * band);
           highlight.setAttribute("visibility", "visible");
-          if (clientX === undefined) { var c = centerOf(hit); clientX = c[0]; clientY = c[1]; }
-          tip.show(clientX, clientY, GROUP_NAMES[i] + " companies (group " + g.group + " of 5)",
-            "Median value $" + g.median_bn + "bn · " + g.n + " announcements, " + g.companies + " companies",
-            series.filter(function (s) { return visible[s.key]; }).map(function (s) {
-              var v = g[s.key];
-              return { color: s.color, value: v.mean.toFixed(1) + "%", label: s.label,
-                       note: "95% interval " + range(v.low, v.high, 1, "%") };
-            }));
+          readout.show(entry(g, i));
         }
-        function hide() { highlight.setAttribute("visibility", "hidden"); tip.hide(); }
-        hit.addEventListener("pointermove", function (e) { show(e.clientX, e.clientY); });
-        hit.addEventListener("pointerdown", function (e) { show(e.clientX, e.clientY); });
+        function hide() { highlight.setAttribute("visibility", "hidden"); readout.hide(); }
+        hit.addEventListener("pointerenter", show);
+        hit.addEventListener("pointerdown", show);
         hit.addEventListener("pointerleave", hide);
-        hit.addEventListener("focus", function () { show(); });
+        hit.addEventListener("focus", show);
         hit.addEventListener("blur", hide);
       });
+      readout.reserve(groups.map(entry));
     }
 
     responsive(holder, draw);
@@ -408,7 +394,15 @@
       { label: "Ordinary days", color: C.grey, shape: "dot" }
     ]);
     var holder = html("div", "chart-plot", node);
-    var tip = Tooltip(node);
+    var readout = Readout(node);
+
+    function entry(md) {
+      return {
+        title: md.label,
+        sub: md.note + " 95% interval " + range(md.low, md.high, 2) + ", " +
+          md.n + " announcements, " + md.companies + " companies."
+      };
+    }
 
     function draw(W) {
       holder.textContent = "";
@@ -447,22 +441,18 @@
 
         var hit = el("rect", { x: 0, y: top, width: W, height: rowH, fill: "transparent", tabindex: 0, class: "chart-hit",
           "aria-label": md.label + ": " + signed(md.slope, 2) }, row);
-        function show(clientX, clientY) {
+        function show() {
           hl.setAttribute("visibility", "visible");
-          if (clientX === undefined) { var c = centerOf(hit); clientX = c[0]; clientY = c[1]; }
-          tip.show(clientX, clientY, md.label, md.note, [
-            { color: color, value: signed(md.slope, 2) + " points", label: "per tenfold bigger company",
-              note: "95% interval " + range(md.low, md.high, 2) + (md.low < 0 && md.high > 0 ? ", includes zero" : ", excludes zero") },
-            { value: String(md.n), label: "announcements, " + md.companies + " companies" }
-          ]);
+          readout.show(entry(md));
         }
-        function hide() { hl.setAttribute("visibility", "hidden"); tip.hide(); }
-        hit.addEventListener("pointermove", function (e) { show(e.clientX, e.clientY); });
-        hit.addEventListener("pointerdown", function (e) { show(e.clientX, e.clientY); });
+        function hide() { hl.setAttribute("visibility", "hidden"); readout.hide(); }
+        hit.addEventListener("pointerenter", show);
+        hit.addEventListener("pointerdown", show);
         hit.addEventListener("pointerleave", hide);
-        hit.addEventListener("focus", function () { show(); });
+        hit.addEventListener("focus", show);
         hit.addEventListener("blur", hide);
       });
+      readout.reserve(models.map(entry));
     }
 
     responsive(holder, draw);
@@ -492,10 +482,9 @@
       { label: "A move this stock makes fairly often anyway", color: C.barGrey, shape: "rect" }
     ]);
     var holder = html("div", "chart-plot", node);
-    var tip = Tooltip(node);
 
     // On very narrow screens a long name is shortened ("American Eagle Outf… × Sydney Sweeney");
-    // the full name stays in the tooltip and the table.
+    // the full name stays in the table.
     function fit(node, max, mv) {
       if (node.getComputedTextLength() <= max) return;
       var brand = mv.brand, tail = " × " + mv.celebrity + " (" + mv.year + ")";
@@ -537,7 +526,6 @@
         var barTop = stacked ? top + 20 : top + (rowH - barH) / 2;
         var name = mv.brand + " × " + mv.celebrity + " (" + mv.year + ")";
         var row = el("g", {}, svg);
-        var hl = el("rect", { x: 0, y: top, width: W, height: rowH, fill: C.shade, visibility: "hidden" }, row);
         // On narrow screens the name sits above its bar, across the grid: a surface halo keeps it legible.
         if (stacked) fit(label(row, 0, top + 14, name, { class: "chart-row-label has-halo" }), W - 2, mv);
         else label(row, labelW, barTop + barH / 2 + 4, name, { class: "chart-row-label", "text-anchor": "end" });
@@ -546,31 +534,6 @@
         var end = x(mv.move) + (mv.move > 0 ? 6 : -6);
         label(row, end, barTop + barH / 2 + 4, signed(mv.move, 1, "%"),
           { class: "chart-bar-value", "text-anchor": mv.move > 0 ? "start" : "end" });
-
-        var hit = el("rect", { x: 0, y: top, width: W, height: rowH, fill: "transparent", tabindex: 0, class: "chart-hit",
-          "aria-label": name + ": " + signed(mv.move, 1, "%") }, row);
-        function show(clientX, clientY) {
-          hl.setAttribute("visibility", "visible");
-          if (clientX === undefined) { var c = centerOf(hit); clientX = c[0]; clientY = c[1]; }
-          var sub = [mv.date, mv.type, mv.ticker].filter(Boolean).join(" · ");
-          if (mv.celebrities !== mv.celebrity) sub += " · with " + mv.celebrities;
-          tip.show(clientX, clientY, mv.brand + " × " + mv.celebrity, sub, [
-            { color: mv.unusual ? C.blue : C.barGrey, value: signed(mv.move, 1, "%"),
-              label: (mv.move > 0 ? "beat the market" : "trailed the market") + " over the three days" },
-            { value: String(mv.rank), label: "out of 100: how unusual for this stock",
-              note: mv.unusual ? "In its own top 10% of 3-day moves" : "A move this stock makes fairly often" },
-            { value: String(mv.volume_rank), label: "out of 100: trading volume" },
-            { value: views(mv.celebrity_views), label: "celebrity's Wikipedia views vs. usual" },
-            { value: views(mv.brand_views), label: "brand's Wikipedia views vs. usual" },
-            { value: value(mv.market_cap_bn), label: "company value" }
-          ]);
-        }
-        function hide() { hl.setAttribute("visibility", "hidden"); tip.hide(); }
-        hit.addEventListener("pointermove", function (e) { show(e.clientX, e.clientY); });
-        hit.addEventListener("pointerdown", function (e) { show(e.clientX, e.clientY); });
-        hit.addEventListener("pointerleave", hide);
-        hit.addEventListener("focus", function () { show(); });
-        hit.addEventListener("blur", hide);
       });
     }
 

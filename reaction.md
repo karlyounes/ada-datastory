@@ -44,7 +44,7 @@ Maybe the average hides a few dramatic reactions. So let's count them, and compa
 Big moves happen after celebrity announcements about as often as they happen anyway, and the stock is as likely to fall as to rise. A 10% jump the day a star is announced is not, on its own, proof that the star caused it.
 
 <figure>
-  {% include chart.html id="biggest-movers" hint="Hover over a bar, or tab to it, for the date, the Wikipedia attention and the company's size." %}
+  {% include chart.html id="biggest-movers" %}
   <img class="chart-fallback" src="{{ '/assets/img/story/biggest_movers.png' | relative_url }}" alt="Horizontal bar chart of the six biggest rises and six biggest falls, from J. Jill up about 13% to Peloton down about 18%. Blue bars mark moves in the stock's own top 10%.">
   <figcaption><strong>The biggest rises and falls.</strong> Abnormal return over the three days. Blue bars are moves in the stock's own top 10% of three-day windows; grey bars are moves that stock makes fairly often anyway.</figcaption>
 </figure>

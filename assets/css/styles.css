@@ -806,6 +806,22 @@ button.legend-item[aria-pressed="false"] .legend-key { opacity: 0.3; }
 }
 
 .chart-tooltip[hidden] { display: none; }
+
+/* Chapter 2: the same details in a fixed strip under the plot, so no row is hidden. */
+.chart-pair .chart:not([hidden]) { display: flex; flex-direction: column; min-width: 0; }
+.chart-readout {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: auto;
+  padding: 0.65rem 0 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.chart-readout.is-probe { position: absolute; visibility: hidden; }
+.chart-pair .chart-plot { margin-bottom: 0.9rem; }
+.chart-readout .tip-row { margin-top: 0.25rem; }
+
 .tip-title { color: var(--ink); font-weight: 600; }
 .tip-sub { margin-top: 0.1rem; color: var(--muted); font-size: 0.74rem; }
 .tip-row { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.45rem; }

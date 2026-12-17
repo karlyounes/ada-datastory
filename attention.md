@@ -20,7 +20,7 @@ Daily pageviews only exist from July 2015, so this chapter uses the more recent 
 Here is the whole chapter in one picture. Every line uses the same yardstick as chapter 1: 50 is an ordinary day, and higher means more than usual.
 
 <figure>
-  {% include chart.html id="attention-days" hint="Move along the chart to read each day. Click a line in the legend to hide or show it." %}
+  {% include chart.html id="attention-days" hint="Click a line in the legend to hide or show it." %}
   <img class="chart-fallback" src="{{ '/assets/img/story/attention_day_by_day.png' | relative_url }}" alt="Line chart from 10 days before to 10 days after the announcement. The celebrity and brand Wikipedia lines jump from about 50 to about 60 on day 0 and stay above 50 for two weeks. Trading volume and price move stay between 45 and 54 throughout.">
   <figcaption><strong>Attention goes up, the market stays put.</strong> Each line shows how unusual that day was compared with the series' own ordinary days (50 = a normal day), averaged over all announcements, with 95% bands. Blue and orange: Wikipedia views of the celebrity and of the brand. Dashed: the stock's trading volume and the size of its price move.</figcaption>
 </figure>
