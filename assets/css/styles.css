@@ -657,7 +657,7 @@ article > details > p { max-width: var(--reading-width); }
 
 .versus {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: stretch;
   gap: 0 1rem;
   margin: 0 0 2.5rem;
@@ -666,13 +666,32 @@ article > details > p { max-width: var(--reading-width); }
 .quote-card {
   display: flex;
   flex-direction: column;
-  padding: 1rem 1.2rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
   background: var(--card);
   border: 1px solid var(--rule);
-  border-top: 3px solid var(--muted);
-  border-radius: 0 0 var(--radius) var(--radius);
+  border-radius: var(--radius);
+  counter-increment: none;
 }
-.quote-card.is-up { border-top-color: var(--up); }
+
+.quote-image {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #f5f5f4;
+}
+
+.quote-caption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  max-width: none;
+  margin: 0;
+  padding: 1rem 1.2rem 1.1rem;
+  border-top: 3px solid var(--muted);
+}
+.quote-caption::before { content: none; }
+.quote-card.is-up .quote-caption { border-top-color: var(--up); }
 
 .quote-head {
   display: flex;
