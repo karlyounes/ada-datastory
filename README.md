@@ -11,19 +11,25 @@ On 23 July 2025, American Eagle launched a jeans campaign with Sydney Sweeney. O
 {: .lede}
 
 <div class="versus" role="group" aria-label="The two campaigns compared">
-  <div class="quote-card is-up">
-    <span class="quote-head"><b>AEO</b><span>23 Jul 2025</span></span>
-    <span class="quote-name">American Eagle × Sydney Sweeney</span>
-    <span class="quote-move">+13.0%</span>
-    <span class="quote-note">beat the market over three days, more than in any of the stock's ordinary three-day windows</span>
-  </div>
+  <figure class="quote-card is-up">
+    <img class="quote-image" src="{{ '/assets/img/story/american-eagle-sydney-sweeney.jpg' | relative_url }}" width="1600" height="881" alt="Sydney Sweeney in the American Eagle Great Jeans campaign">
+    <figcaption class="quote-caption">
+      <span class="quote-head"><b>AEO</b><span>23 Jul 2025</span></span>
+      <span class="quote-name">American Eagle × Sydney Sweeney</span>
+      <span class="quote-move">+13.0%</span>
+      <span class="quote-note">beat the market over three days, more than in any of the stock's ordinary three-day windows</span>
+    </figcaption>
+  </figure>
   <span class="versus-vs" aria-hidden="true">vs</span>
-  <div class="quote-card">
-    <span class="quote-head"><b>PVH</b><span>16 Oct 2018</span></span>
-    <span class="quote-name">Tommy Hilfiger × Zendaya</span>
-    <span class="quote-move">0.0%</span>
-    <span class="quote-note">exactly in line with the market, one of the stock's calmest three days</span>
-  </div>
+  <figure class="quote-card">
+    <img class="quote-image" src="{{ '/assets/img/story/tommy-hilfiger-zendaya.webp' | relative_url }}" width="1548" height="1024" alt="Zendaya in front of the Tommy Hilfiger collaboration backdrop">
+    <figcaption class="quote-caption">
+      <span class="quote-head"><b>PVH</b><span>16 Oct 2018</span></span>
+      <span class="quote-name">Tommy Hilfiger × Zendaya</span>
+      <span class="quote-move">0.0%</span>
+      <span class="quote-note">exactly in line with the market, one of the stock's calmest three days</span>
+    </figcaption>
+  </figure>
 </div>
 
 Two clothing brands, two of the most talked-about stars of their generation, and two completely different reactions. So which one is the normal case? When a company signs a celebrity, do investors care?
